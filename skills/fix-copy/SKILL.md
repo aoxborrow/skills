@@ -44,7 +44,7 @@ The total active weight is the sum of the weights of the skills whose passes act
 If fewer than two passes ran, there is no consensus. Skip the rules below, apply nothing, and show the findings as suggestions.
 
 - **Apply** a change when at least two skills raised it and their agreeing weight is at least half the total active weight.
-- **Also apply** a change below that threshold if at least one agreeing skill has weight 2 or more and the change is a pure cut (deleting filler, a dash, a redundant word) that changes no meaning.
+- **Also apply** a change that fails the rule above, even one raised by a single skill, if at least one agreeing skill has weight 2 or more and the change is a pure cut (deleting filler, a dash, a redundant word) that changes no meaning.
 - **Otherwise** do not apply it. List it under Minority suggestions.
 
 If two groups that both qualify change the same span in incompatible ways, apply the one with more agreeing weight and list the other as a minority suggestion. On a tie, use the replacement rules below to pick one.
