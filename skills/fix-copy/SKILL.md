@@ -39,9 +39,15 @@ Run the passes in parallel with subagents when the Agent/Task tool is available,
 
 Group findings that touch the same span and point at the same problem, even if their wording differs. For each group, add up the weights of the skills that raised it.
 
+The total active weight is the sum of the weights of the skills whose passes actually ran. A skipped skill (weight 0, or not installed) is left out of it.
+
 - **Apply** a change when its agreeing weight is at least half the total active weight.
-- **Also apply** a change raised by a single skill only if that skill has weight 2 or more and the change is a pure cut (deleting filler, a dash, a redundant word) that changes no meaning.
+- **Also apply** a change below that threshold if at least one agreeing skill has weight 2 or more and the change is a pure cut (deleting filler, a dash, a redundant word) that changes no meaning.
 - **Otherwise** do not apply it. List it under Minority suggestions.
+
+If only one skill's pass ran, there is no consensus: apply nothing and show its findings as suggestions.
+
+If two groups that both qualify change the same span in incompatible ways, apply the one with more agreeing weight and list the other as a minority suggestion. On a tie, use the replacement rules below to pick one.
 
 When agreeing skills offer different replacements, choose by: same meaning first, then clearest for a first-time reader, then shortest. Ties go to the higher-weight skill. Write the final wording yourself if a merge of their ideas is better than any single version, but stay within what they agreed on.
 
@@ -56,4 +62,4 @@ After applying, reread the result as a whole. Fix anything the merge broke, such
 
 ## Loading a skill
 
-Roster skills are installed Claude Code plugins. Invoke each by its plugin-qualified name in the roster (for example `humanizer:humanizer`) through the Skill tool. If that fails, or a subagent cannot invoke skills, read the SKILL.md directly. It is at `~/.claude/plugins/cache/<marketplace>/<plugin>/<version>/` either at the root or under `skills/<skill>/`. Use the highest version, and read any reference files that SKILL.md says it loads. A skill that cannot be found is skipped and reported, never silently dropped from consensus math.
+Roster skills are installed Claude Code plugins. Invoke each by its plugin-qualified name in the roster (for example `humanizer:humanizer`) through the Skill tool. If that fails, or a subagent cannot invoke skills, read the SKILL.md directly. It is at `~/.claude/plugins/cache/<marketplace>/<plugin>/<version>/` either at the root or under `skills/<skill>/`. Use the highest version, and read any reference files that SKILL.md says it loads. A skill that cannot be found is skipped. Name it in the report along with the threshold that resulted from leaving it out.
