@@ -41,11 +41,11 @@ Group findings that touch the same span and point at the same problem, even if t
 
 The total active weight is the sum of the weights of the skills whose passes actually ran. A skipped skill (weight 0, or not installed) is left out of it.
 
+If fewer than two passes ran, there is no consensus. Skip the rules below, apply nothing, and show the findings as suggestions.
+
 - **Apply** a change when its agreeing weight is at least half the total active weight.
 - **Also apply** a change below that threshold if at least one agreeing skill has weight 2 or more and the change is a pure cut (deleting filler, a dash, a redundant word) that changes no meaning.
 - **Otherwise** do not apply it. List it under Minority suggestions.
-
-If only one skill's pass ran, there is no consensus: apply nothing and show its findings as suggestions.
 
 If two groups that both qualify change the same span in incompatible ways, apply the one with more agreeing weight and list the other as a minority suggestion. On a tie, use the replacement rules below to pick one.
 
