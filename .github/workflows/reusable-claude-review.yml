@@ -23,6 +23,11 @@ name: Claude review
 #
 # The caller grants `statuses: write` on top of the permissions in this file.
 #
+# Inputs:
+# - `allowed_bots` (optional): comma-separated bot names allowed to trigger a
+#   review, such as `capy-ai` for pushes made by capy-ai[bot]. The action
+#   refuses runs started by any other bot.
+#
 # Claude signs in one of two ways, set up in the calling repo:
 # - a Claude subscription: a `CLAUDE_CODE_OAUTH_TOKEN` secret (from
 #   `claude setup-token`) that the caller passes in, billed to the plan
@@ -35,6 +40,15 @@ name: Claude review
 
 on:
   workflow_call:
+    inputs:
+      allowed_bots:
+        description: >-
+          Comma-separated bot names allowed to trigger the review (for example
+          capy-ai). Names are lowercased and a trailing "[bot]" is stripped, so
+          "capy-ai" matches capy-ai[bot]. Empty by default: no bots.
+        required: false
+        type: string
+        default: ''
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN:
         required: false
@@ -182,6 +196,9 @@ jobs:
           # this makes the action use a credential helper instead of writing
           # the token into .git/config, and isolates subprocesses.
           allowed_non_write_users: "*"
+          # Bots the caller lets trigger a review; empty (the action's default)
+          # refuses every bot.
+          allowed_bots: ${{ inputs.allowed_bots }}
           # The action keeps the federation token and its cached Anthropic
           # credential under RUNNER_TEMP, and the subscription token is in the
           # process environment; keep Claude's file tools out of RUNNER_TEMP,

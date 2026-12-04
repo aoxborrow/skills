@@ -32,5 +32,9 @@ To turn it on in a repo:
      `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and
      `ANTHROPIC_WORKSPACE_ID`, from an Anthropic workload identity federation rule
      that trusts GitHub Actions for `pull_request` and `issue_comment` runs.
-3. Optionally add `.github/pr-review.md` saying what matters most in that project,
+3. If a bot pushes to your PRs (a merge bot, say), the review fails on its pushes
+   unless you allow it. Pass its name in `with: allowed_bots:` on the `uses:` job,
+   comma-separated for several, like `allowed_bots: capy-ai`. A trailing `[bot]`
+   is optional.
+4. Optionally add `.github/pr-review.md` saying what matters most in that project,
    like [this repo's](.github/pr-review.md).
