@@ -57,7 +57,7 @@ Sites already made don't get the starter's later changes by themselves. To carry
 3. On a branch, carry over what the site is missing and keep what it changed on purpose. Ask when you can't tell which it is. Run `yarn install` if a `package.json` changed, then the checks in step 4 above, and open a PR.
 4. Delete the temp folder.
 
-The new copy has `ALLOW_INDEXING` set to `false`. On a site that search engines may already list, carrying that over would hide it, so set it to `true` there and say so in the PR.
+Never change a site's `ALLOW_INDEXING` in an update. If the site has no `indexing.ts` yet, the starter's copy would hide it from search engines, so ask the owner which value it should get before adding the file.
 
 ## Improving the starter
 
