@@ -51,7 +51,7 @@ Sites already made don't get the starter's later changes by themselves. To carry
 2. Compare the two:
 
    ```bash
-   diff -rq -x .git -x node_modules -x .next -x .yarn -x '*.tsbuildinfo' -x next-env.d.ts <temp-folder> <site>
+   diff -rq -x .git -x node_modules -x .next -x install-state.gz -x '*.tsbuildinfo' -x next-env.d.ts <temp-folder> <site>
    ```
 
 3. On a branch, carry over what the site is missing and keep what it changed on purpose. Ask when you can't tell which it is. Run `yarn install` if a `package.json` changed, then the checks in step 4 above, and open a PR.
