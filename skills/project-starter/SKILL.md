@@ -54,11 +54,12 @@ node /tmp/project-starter/setup.ts <name> <flavor> <folder>
    PORT=4201 yarn workspace @<name>/backend start
    BACKEND_URL=http://localhost:4201 yarn workspace @<name>/web next dev --port 4200
 
-   # astro and astro-react: the built site and its API on one port
-   yarn build && yarn workspace @<name>/edge start --port 4200
-   # or the dev server, for /stylebook. Its API calls still go to port 4001, so ignore the API status
-   yarn workspace @<name>/web dev --port 4200
+   # astro and astro-react, each command in its own terminal
+   API_PORT=4201 yarn workspace @<name>/edge dev
+   API_PORT=4201 yarn workspace @<name>/web dev --port 4200
    ```
+
+   An Astro site whose `packages/edge/package.json` doesn't mention `API_PORT` is older than that setting and ignores it, so its page can show another site's API as online. Bring it up to date first.
 5. **Before the first commit**, in a new folder, run `git init`. Check that no `new-project` or `.starter` file is left and no real `.env` is staged.
 
 A new site is hidden from search engines until `ALLOW_INDEXING` is `true`, in `packages/web/indexing.ts` (`nextjs`) or `packages/web/src/indexing.ts` (Astro). That is a launch step for the owner to decide. Never change it as part of setup, and mention it when you hand the site over.
