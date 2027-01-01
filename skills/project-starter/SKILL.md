@@ -12,8 +12,8 @@ description: Set up a new website from Aaron's project-starter, a TypeScript mon
 | Flavor | Pick it for | Packages |
 | --- | --- | --- |
 | `nextjs` | An app: pages made per request, accounts, a database | Next.js, Tailwind, shadcn and a stylebook in `web`; a Hono API in `backend`; Zod schemas in `shared` |
-| `astro` | A site of plain pages, with no React and next to no JavaScript | Astro and Tailwind in `web`; a Cloudflare Worker in `edge`; `shared` |
-| `astro-react` | A static site with some interactive parts | `astro` plus React, shadcn and a stylebook in `web`; `edge`; `shared` |
+| `astro` | A site of plain pages, with no React and next to no JavaScript | Astro, Tailwind and a stylebook in `web`; a Cloudflare Worker in `edge`; `shared` |
+| `astro-react` | A static site with some interactive parts | `astro` plus React and shadcn in `web`; `edge`; `shared` |
 
 In the Astro flavors, the Worker in `edge` serves the built pages and the API. There is no `backend`.
 
@@ -42,10 +42,10 @@ node /tmp/project-starter/setup.ts <name> <flavor> <folder>
    | Name in the logo | `components/Logo.tsx` | `src/components/Logo.astro` | `src/components/Logo.tsx` |
    | Mark | `components/icons/LogoMark.tsx` | in `Logo.astro` | `src/components/icons/LogoMark.tsx` |
    | Favicon, the same drawing as the mark | `app/icon.svg` | `public/icon.svg` | `public/icon.svg` |
-   | Stylebook title | `stylebook.config.ts` | none | `stylebook.config.ts` |
+   | Stylebook title | `stylebook.config.ts` | `stylebook.config.ts` | `stylebook.config.ts` |
 
-   Then the first lines of the root README. Leave the default look (denim blue, neutral gray, Inter, slightly tight corners) unless asked to change it: "Change the look" in `packages/web/README.md` says where each part is set. In `astro-react`, a new font goes in two places, the site and the stylebook.
-4. **Check it:** `yarn lint`, `yarn test` and `yarn build` pass. If lint only complains about formatting, run `yarn lint:fix`. With `yarn dev`, http://localhost:4000 shows "Backend online" (`nextjs`) or "API online" (Astro). `nextjs` and `astro-react` also have `/stylebook` there, in dev only: the theme and every component. Look at it in a browser, since in `astro-react` a plain `curl` gets a 404.
+   Then the first lines of the root README. Leave the default look (denim blue, neutral gray, Inter, slightly tight corners) unless asked to change it: "Change the look" in `packages/web/README.md` says where each part is set. In the Astro flavors, a new font goes in two places, the site and the stylebook.
+4. **Check it:** `yarn lint`, `yarn test` and `yarn build` pass. If lint only complains about formatting, run `yarn lint:fix`. With `yarn dev`, http://localhost:4000 shows "Backend online" (`nextjs`) or "API online" (Astro). Every flavor also has `/stylebook` there, in dev only: the theme and the components. Look at it in a browser, since in the Astro flavors a plain `curl` gets a 404. In `astro` it runs on Preact, which is only a dev dependency: no page uses it.
 
    Every site uses ports 4000 and 4001, so another one running will clash. Don't stop a server you didn't start. Use other ports instead:
 
