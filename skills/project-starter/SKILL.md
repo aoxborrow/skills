@@ -54,10 +54,9 @@ node /tmp/project-starter/setup.ts <name> <flavor> <folder>
    PORT=4201 yarn workspace @<name>/backend start
    BACKEND_URL=http://localhost:4201 yarn workspace @<name>/web next dev --port 4200
 
-   # astro and astro-react: the built site and its API on one port
-   yarn build && yarn workspace @<name>/edge start --port 4200
-   # or the dev server, for /stylebook. Its API calls still go to port 4001, so ignore the API status
-   yarn workspace @<name>/web dev --port 4200
+   # astro and astro-react, each command in its own terminal
+   API_PORT=4201 yarn workspace @<name>/edge dev
+   API_PORT=4201 yarn workspace @<name>/web dev --port 4200
    ```
 5. **Before the first commit**, in a new folder, run `git init`. Check that no `new-project` or `.starter` file is left and no real `.env` is staged.
 
