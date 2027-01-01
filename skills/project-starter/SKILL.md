@@ -12,8 +12,8 @@ description: Set up a new website from Aaron's project-starter, a TypeScript mon
 | Flavor | Pick it for | Packages |
 | --- | --- | --- |
 | `nextjs` | An app: pages made per request, accounts, a database | Next.js, Tailwind, shadcn and a stylebook in `web`; a Hono API in `backend`; Zod schemas in `shared` |
-| `astro` | A site of plain pages, with no React and next to no JavaScript | Astro, Tailwind and a stylebook in `web`; a Cloudflare Worker in `edge`; `shared` |
-| `astro-react` | A static site with some interactive parts | `astro` plus React and shadcn in `web`; `edge`; `shared` |
+| `astro` | A site of plain pages, with no React and next to no JavaScript | Astro, Tailwind, the fulldev/ui components and a stylebook in `web`; a Cloudflare Worker in `edge`; `shared` |
+| `astro-react` | A static site with some interactive parts | The same with React, and shadcn in place of fulldev/ui, in `web`; `edge`; `shared` |
 
 In the Astro flavors, the Worker in `edge` serves the built pages and the API. There is no `backend`.
 
@@ -67,6 +67,8 @@ A new site is hidden from search engines until `ALLOW_INDEXING` is `true`, in `p
 The Astro flavors deploy by hand with `yarn deploy`. It puts the site on a public address and replaces any Worker of the same name in the Cloudflare account, so run it only when the owner asks, after checking that `name` in `packages/edge/wrangler.jsonc` isn't taken by another site.
 
 In `astro-react`, a React component is plain HTML until the page gives it a `client:` directive, such as `<Menu client:load />`. Without one, its clicks and state do nothing.
+
+Every flavor has its components in `components/ui` (under `src` in the Astro flavors). Build from them, and add another with `yarn workspace @<name>/web ui:add <component>`. Don't run shadcn's `init`, which replaces the theme. In `astro` they are [fulldev/ui](https://ui.full.dev), shadcn's set as `.astro` files: `ui:add` brings each one's examples too, which are its stories in `/stylebook`, and a component's script loads only on the pages that use it.
 
 Then follow the site's own README. It says which checks to run when. When a speed limit is hit, look for an obvious cause, then ask the owner. Never bend the code to fit, and never raise a limit yourself.
 
